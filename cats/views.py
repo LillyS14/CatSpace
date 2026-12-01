@@ -28,7 +28,7 @@ class CatList(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["eye_choices"] = Cat.objects.values_list("eyes", flat=True).distinct().order_by("eyes")
+        context["eyes_choices"] = Cat.objects.values_list("eyes", flat=True).distinct().order_by("eyes")
         context["fur_choices"] = Cat.objects.values_list("fur", flat=True).distinct().order_by("fur")
         return context
 

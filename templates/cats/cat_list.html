@@ -14,7 +14,7 @@
             <div class="col-md-2 mb-2">
                 <select name="eyes" class="form-control" aria-label="Eyes">
                     <option value="">All eyes</option>
-                    {% for eyes in eye_choices %}
+                    {% for eyes in eyes_choices %}
                         <option value="{{ eyes }}" {% if eyes == request.GET.eyes %}selected{% endif %}>{{ eyes }}</option>
                     {% endfor %}
                 </select>
@@ -33,7 +33,7 @@
         </div>
         {% if request.GET.query or request.GET.eyes or request.GET.fur %}
             <p class="card-meta">{{ page_obj.paginator.count }} cat{{ page_obj.paginator.count|pluralize }} found &middot;
-                <a href="{% url 'cats:list' %}">show all</a></p>
+                <a href="{% url 'cats:list' %}">Show All</a></p>
         {% endif %}
     </form>
 
